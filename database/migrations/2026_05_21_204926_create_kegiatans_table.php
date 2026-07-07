@@ -6,36 +6,24 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
-        Schema::create('kegiatan', function (Blueprint $table) {
-
+        Schema::create('kegiatans', function (Blueprint $table) {
             $table->id();
-
-            $table->string('nama_kegiatan');
-
-            $table->date('tanggal');
-
-            $table->time('jam_mulai');
-
-            $table->time('jam_selesai');
-
+            $table->string('judul');
             $table->text('deskripsi')->nullable();
-
-            $table->unsignedBigInteger('created_by');
-
+            $table->date('tanggal');
+            $table->time('jam_mulai');
+            $table->time('jam_selesai');
+            $table->foreignId('dibuat_oleh')
+                ->constrained('users')
+                ->cascadeOnDelete();
             $table->timestamps();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
-        Schema::dropIfExists('kegiatan');
+        Schema::dropIfExists('kegiatans');
     }
 };

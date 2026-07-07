@@ -136,16 +136,15 @@
 
         <!-- TITLE -->
         <div class="title">ARTINDO</div>
-
+{{-- 
         <!-- TAB -->
         <div class="tabs">
             <div id="karyawanTab" class="tab active" onclick="switchTab('karyawan')">Karyawan</div>
             <div id="adminTab" class="tab" onclick="switchTab('admin')">Admin</div>
-        </div>
+        </div> --}}
 
-        <!-- ERROR -->
-        @if (session('error'))
-            <div class="error">{{ session('error') }}</div>
+        @if ($errors->any())
+            <div class="error">{{ $errors->first() }}</div>
         @endif
 
         <!-- FORM -->
@@ -153,8 +152,8 @@
             @csrf
 
             <div class="input-group">
-                <label id="label">ID Karyawan</label>
-                <input type="text" name="email" placeholder="Enter your ID">
+                <label id="label">Email / ID </label>
+                <input type="text" name="email" placeholder="Enter your email or ID">
             </div>
 
             <div class="input-group">
@@ -163,11 +162,9 @@
             </div>
 
             <div class="row">
-                <label><input type="checkbox"> Remember me</label>
+                <label><input type="checkbox" name="remember"> Remember me</label>
                 <span style="color:#38bdf8;">Forgot password?</span>
             </div>
-
-            <input type="hidden" name="role" id="role" value="karyawan">
 
             <button>Secure Login</button>
         </form>
@@ -175,25 +172,22 @@
     </div>
 
     <script>
-        function switchTab(role) {
-            const k = document.getElementById('karyawanTab');
-            const a = document.getElementById('adminTab');
-            const label = document.getElementById('label');
-            const roleInput = document.getElementById('role');
+    function switchTab(role) {
+        const k = document.getElementById('karyawanTab');
+        const a = document.getElementById('adminTab');
+        const label = document.getElementById('label');
 
-            if (role === 'karyawan') {
-                k.classList.add('active');
-                a.classList.remove('active');
-                label.innerText = "ID Karyawan";
-                roleInput.value = "karyawan";
-            } else {
-                a.classList.add('active');
-                k.classList.remove('active');
-                label.innerText = "Username Admin";
-                roleInput.value = "admin";
-            }
+        if (role === 'karyawan') {
+            k.classList.add('active');
+            a.classList.remove('active');
+            label.innerText = "Email / ID Karyawan";
+        } else {
+            a.classList.add('active');
+            k.classList.remove('active');
+            label.innerText = "Email / ID Admin";
         }
-    </script>
+    }
+</script>
 
 </body>
 
