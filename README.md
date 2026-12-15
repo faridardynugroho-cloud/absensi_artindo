@@ -155,4 +155,4 @@ Tampilan dirancang untuk layar desktop. Pada browser mobile, aplikasi meminta pe
 
 ## Kontak
 
-[ISI nama lengkap] — [ISI email] — [ISI LinkedIn]
+Farid Ardy Nugroho — faridardynugroho@gmail.com
